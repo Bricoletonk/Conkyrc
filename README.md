@@ -36,8 +36,11 @@ L'installateur télécharge la police [B612 Mono](https://github.com/polarsys/b6
 ### Plusieurs écrans : une seule fenêtre
 
 ```bash
-scripts/install-mcdu.sh t14+infra
+scripts/install-mcdu.sh t14 --ecran      # un panneau (T14 : machine seule)
+scripts/install-mcdu.sh t14+infra        # deux panneaux
 ```
+
+Sur le T14, le profil `t14` n'affiche plus que la machine : météo, IP publique et infrastructure sont sur la webapp **mcdu-web**. Le panneau `infra` ouvrait une connexion SSH par serveur toutes les 5 s, et CrowdSec (scénario `ssh-bf`) sur OPNsense a fini par bannir le T14.
 
 Les deux panneaux sont dessinés dans une seule fenêtre, au bord droit de l'**écran principal**. Le lanceur (`lua/scripts/mcdu-lancer.sh`) suit la mise à l'échelle de GNOME : les panneaux ont la même taille que les autres fenêtres, sur le 4K à 150 % comme sur l'écran du portable. Pour les agrandir ou les réduire : un nombre dans `~/.config/conky/mcdu-echelle.conf` (1.2 par défaut, 1.0 plus petit, 1.4 plus grand).
 Les panneaux s'empilent l'un sous l'autre s'ils tiennent en hauteur, sinon ils se placent côte à côte ; la bascule se fait seule en repliant ou dépliant des sections.

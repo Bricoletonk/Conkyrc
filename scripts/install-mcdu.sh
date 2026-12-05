@@ -6,9 +6,12 @@
 #     profil       un fichier de lua/profils/ : t14, x250, thinkcentre,
 #                  principal, tspcr32 ou defaut (par défaut : defaut)
 #     --remplacer  coupe l'ancien Conky (~/.conkyrc) et son démarrage automatique
+#     --ecran      fenêtre placée et mise à l'échelle automatiquement (comme t14+infra),
+#                  même avec un seul panneau
 #
 #  HAUTEUR=1100 scripts/install-mcdu.sh t14   → fenêtre plus haute si le panneau est coupé
 #  scripts/install-mcdu.sh infra              → second panneau (Proxmox, OPNsense)
+#  scripts/install-mcdu.sh t14 --ecran        → un panneau, écran principal et échelle automatiques
 #  scripts/install-mcdu.sh t14+infra          → les deux panneaux dans une seule fenêtre,
 #      sur l'écran principal, échelle et position choisies automatiquement
 #      (lua/scripts/mcdu-lancer.sh) ; se replace seul au branchement d'une station d'accueil
@@ -24,10 +27,12 @@ set -e
 REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 PROFIL="defaut"
 REMPLACER=0
+ECRAN=0
 for a in "$@"; do
     case "$a" in
         --remplacer) REMPLACER=1 ;;
-        -h|--help) sed -n '3,20p' "$0" | sed -E 's/^# ?//'; exit 0 ;;
+        --ecran) ECRAN=1 ;;
+        -h|--help) sed -n '3,23p' "$0" | sed -E 's/^# ?//'; exit 0 ;;
         *) PROFIL="$(basename "${a%.lua}")" ;;
     esac
 done
@@ -42,6 +47,7 @@ for p in $(echo "$PROFIL" | tr '+' ' '); do
 done
 MULTI=0
 case "$PROFIL" in *+*) MULTI=1 ;; esac
+[ "$ECRAN" = 1 ] && MULTI=1
 
 # --- Conky avec Lua et Cairo -------------------------------------------
 if ! command -v conky >/dev/null 2>&1; then

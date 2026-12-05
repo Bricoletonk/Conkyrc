@@ -2,7 +2,8 @@
 # ==========================================================
 #  Lanceur Conky MCDU multi-écrans
 #
-#  Usage : mcdu-lancer.sh t14+infra       (profils séparés par +)
+#  Usage : mcdu-lancer.sh t14             (un panneau)
+#          mcdu-lancer.sh t14+infra       (plusieurs panneaux, séparés par +)
 #          mcdu-lancer.sh --signature     (géométrie de l'écran principal, pour le moteur)
 #
 #  1. repère l'écran principal (xrandr) : celui marqué « * », sinon le plus grand
@@ -46,7 +47,7 @@ SIG="${W}x${H}+${X}+${Y}@${F}"
 
 if [ "$1" = "--signature" ]; then echo "$SIG"; exit 0; fi
 
-PROFILS="${1:-t14+infra}"
+PROFILS="${1:-t14}"
 K=$(awk -v b="${BASE:-1.2}" -v f="$F" 'BEGIN { printf "%.3g", b * f }')
 
 # Nombre de panneaux, pour la largeur en côte à côte

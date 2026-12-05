@@ -2,6 +2,11 @@
 --  Second panneau : Proxmox et OPNsense
 --  Installation : scripts/install-mcdu.sh infra
 --  Mise en place côté serveurs : serveurs/README.md
+--
+--  Attention : chaque mesure ouvre une connexion SSH (toutes les 5 s par
+--  serveur). Avec CrowdSec sur OPNsense, le scénario ssh-bf finit par bannir
+--  le poste. Préférer la webapp mcdu-web (serveurs/README.md), ou allonger
+--  « intervalle » et mettre l'IP du poste en liste blanche CrowdSec.
 -- ==========================================================
 return {
     titre = "INFRASTRUCTURE",

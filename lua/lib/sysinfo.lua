@@ -373,7 +373,8 @@ function S.disks(now)
     local t = {}
     for l in v:gmatch("[^\n]+") do
         local size, used, target = l:match("^%s*(%d+)%s+(%d+)%s+(.+)$")
-        if size and tonumber(size) > 0 then
+        -- Les montages d'AppImage (/tmp/.mount_*, en lecture seule) sont toujours à 100 %
+        if size and tonumber(size) > 0 and not target:find("/.mount_", 1, true) then
             t[#t + 1] = { size = tonumber(size), used = tonumber(used), target = target }
         end
     end

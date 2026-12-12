@@ -27,6 +27,7 @@ local D = require 'lib.draw'
 local S = require 'lib.sysinfo'
 local X = require 'lib.sections'
 local A = require 'lib.async'
+local E = require 'lib.export'
 
 -- ---------------------------------------------------------------- Profil
 
@@ -271,4 +272,12 @@ function conky_mcdu(profiles_arg, echelle, sig)
     cairo_destroy(cr)
     cairo_surface_destroy(cs)
     pcall(watch_screen, profiles_arg, sig)
+    -- Export vers MCDU Web (seulement si le profil de la machine le demande)
+    for _, P in ipairs(list) do
+        if P.export then
+            local ok_e, err_e = pcall(E.tick, P, S, U.now())
+            if not ok_e and frames % 600 == 1 then print("conky-mcdu export: " .. tostring(err_e)) end
+            break
+        end
+    end
 end

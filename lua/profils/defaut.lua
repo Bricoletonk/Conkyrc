@@ -57,6 +57,17 @@ return {
     -- Affiche l'IP publique (une requête vers api.ipify.org toutes les 10 min)
     ip_publique = true,
 
+    -- Export vers MCDU Web : nil = rien n'est envoyé (par défaut).
+    -- Sinon, les mesures sont envoyées dès qu'une valeur bouge, au moins une fois
+    -- par minute, par l'envoyeur de mcdu-web (voir lua/lib/export.lua) :
+    -- export = {
+    --     envoyeur = "~/.local/lib/mcdu-agent/mcdu_conky_envoi.py",
+    --     -- exactement les mesures déclarées pour cette machine dans le récepteur MCDU
+    --     mesures = { "uptime", "cpu", "cores", "load", "mem_total", "mem_used",
+    --                 "temp", "fans", "disques", "updates", "batterie" },
+    -- },
+    export = nil,
+
     theme = {
         -- Police de cockpit Airbus ; si elle manque, une police de remplacement est utilisée
         font = "B612 Mono",

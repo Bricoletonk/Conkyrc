@@ -21,4 +21,11 @@ return {
     },
     villes = {},
     ip_publique = false,  -- aucune requête vers l'extérieur
+    -- Export vers MCDU Web (2026-12-12) : envoyeur et jeton installés dans le compte
+    -- (~/.local/lib/mcdu-agent, ~/.config/mcdu-agent), mêmes mesures que dans le récepteur.
+    export = {
+        envoyeur = "~/.local/lib/mcdu-agent/mcdu_conky_envoi.py",
+        mesures = { "uptime", "cpu", "cores", "load", "mem_total", "mem_used",
+                    "temp", "fans", "disques", "updates", "batterie" },
+    },
 }

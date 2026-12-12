@@ -89,7 +89,8 @@ local function point_montage_valide(p)
     return type(p) == "string" and #p <= 64 and p:match("^/[A-Za-z0-9._/-]*$") ~= nil
 end
 
-local ETATS_BATTERIE = { Charging = "charge", Discharging = "decharge", Full = "pleine" }
+-- « Not charging » : sur secteur, charge arrêtée à son seuil (ThinkPad) : comptée comme pleine.
+local ETATS_BATTERIE = { Charging = "charge", Discharging = "decharge", Full = "pleine", ["Not charging"] = "pleine" }
 
 -- ---------------------------------------------------------------- Mesures
 

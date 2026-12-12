@@ -32,6 +32,7 @@ E.SEUILS = {
     temp = 3,            -- °C
     disque = 0.01,       -- 1 % d'un disque
     batterie = 5,        -- points de batterie
+    ventilateur = 300,   -- tr/min (et toujours quand il démarre ou s'arrête)
 }
 
 -- ---------------------------------------------------------------- JSON minimal
@@ -134,6 +135,12 @@ function E.mesures(S, now, permises)
         end
         m.disques = d
     end
+    if veut.fans then
+        -- Le ventilateur principal, tel que le panneau le lit (tr/min) ; absent sur une
+        -- machine sans ventilateur lisible (Pi sans boîtier ventilé, par exemple).
+        local rpm = S.fan(now)
+        if rpm and rpm >= 0 then m.fans = { { nom = "FAN", valeur = math.floor(rpm + 0.5) } } end
+    end
     if veut.updates then
         local n = S.updates(now)
         if n then m.updates = n end
@@ -174,6 +181,10 @@ function E.a_bouge(a, n)
         if not da[k] or (x.total > 0 and ecart(da[k].utilise, x.utilise) / x.total >= S.disque) then return true end
     end
     for k in pairs(da) do if not dn[k] then return true end end
+    -- Ventilateur : il démarre, s'arrête, ou change de 300 tr/min
+    local fa, fn = (a.fans or {})[1], (n.fans or {})[1]
+    if (fa == nil) ~= (fn == nil) then return true end
+    if fn and ((fa.valeur > 0) ~= (fn.valeur > 0) or ecart(fa.valeur, fn.valeur) >= S.ventilateur) then return true end
     -- Batterie : état qui change, ou 5 points
     local ba, bn = a.batterie, n.batterie
     if (ba == nil) ~= (bn == nil) then return true end

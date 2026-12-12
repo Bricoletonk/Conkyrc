@@ -27,7 +27,7 @@ local machine = {
     mem = { total = 16e9, used = 4e9 },
     temps = { { label = "CPU", value = 48 }, { label = "nvme-0", value = 40 }, { label = "CPU", value = 47 } },
     disks = { { target = "/", used = 50, size = 100 }, { target = "/media/Mon disque", used = 1, size = 2 } },
-    updates = 3, battery = { frac = 0.804, status = "Discharging" },
+    updates = 3, battery = { frac = 0.804, status = "Discharging" }, fan = 2400,
 }
 local S = {
     uptime = function() return machine.uptime end,
@@ -38,8 +38,9 @@ local S = {
     disks = function() return machine.disks end,
     updates = function() return machine.updates end,
     battery = function() return machine.battery end,
+    fan = function() return machine.fan end,
 }
-local TOUT = { "uptime", "cpu", "cores", "load", "mem_total", "mem_used", "temp", "disques", "updates", "batterie" }
+local TOUT = { "uptime", "cpu", "cores", "load", "mem_total", "mem_used", "temp", "fans", "disques", "updates", "batterie" }
 local m = E.mesures(S, 0, TOUT)
 egal(m.uptime, 1234, "uptime entier")
 egal(m.cores, 4, "cœurs")
@@ -50,6 +51,7 @@ egal(m.temp[3].nom, "CPU2", "nom de capteur unique")
 egal(#m.disques, 1, "point de montage avec espace écarté")
 egal(m.batterie.niveau, 80, "batterie")
 egal(m.batterie.etat, "decharge", "état batterie")
+egal(m.fans[1].valeur, 2400, "ventilateur")
 -- Seules les mesures permises partent (MCDU refuserait tout le message sinon)
 local p = E.mesures(S, 0, { "cpu", "uptime" })
 local cles = 0
@@ -68,6 +70,10 @@ c = copie(m); c.batterie = { niveau = 80, etat = "charge" }
 egal(E.a_bouge(m, c), true, "branchement du chargeur")
 c = copie(m); c.temp = { { nom = "CPU", valeur = 52 }, m.temp[2], m.temp[3] }
 egal(E.a_bouge(m, c), true, "température +4 °C")
+c = copie(m); c.fans = { { nom = "FAN", valeur = 2550 } }
+egal(E.a_bouge(m, c), false, "ventilateur +150 tr/min : pas assez")
+c.fans = { { nom = "FAN", valeur = 0 } }
+egal(E.a_bouge(m, c), true, "ventilateur qui s'arrête")
 c = copie(m); c.disques = { __liste = true }
 egal(E.a_bouge(m, c), true, "disque disparu")
 

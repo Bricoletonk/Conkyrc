@@ -64,7 +64,7 @@ return {
     --     envoyeur = "~/.local/lib/mcdu-agent/mcdu_conky_envoi.py",
     --     -- exactement les mesures déclarées pour cette machine dans le récepteur MCDU
     --     mesures = { "uptime", "cpu", "cores", "load", "mem_total", "mem_used",
-    --                 "temp", "disques", "updates", "batterie" },
+    --                 "temp", "fans", "disques", "updates", "batterie" },
     -- },
     export = nil,
 

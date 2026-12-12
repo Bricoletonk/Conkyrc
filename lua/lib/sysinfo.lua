@@ -118,6 +118,7 @@ end
 local function short_name(n)
     if n == "coretemp" or n == "k10temp" or n == "zenpower" then return "CPU" end
     if n == "nvme" then return "SSD" end
+    if n == "cpu_thermal" then return "SOC" end   -- Raspberry Pi : la puce (SoC)
     if n:match("^iwlwifi") or n:match("^ath") or n:match("^mt7") then return "WIFI" end
     if n == "acpitz" then return "CARTE" end
     if n:match("^pch_") then return "PCH" end

@@ -30,7 +30,7 @@ git clone https://github.com/Bricoletonk/Conkyrc.git ~/Conkyrc
 ~/Conkyrc/scripts/install-mcdu.sh t14 --remplacer  # ne garder que le nouveau
 ```
 
-Profils fournis : `t14`, `x250`, `thinkcentre`, `principal`, `tspcr32`, `defaut`.
+Profils fournis : `t14`, `5480`, `x250`, `thinkcentre`, `principal`, `tspcr32`, `defaut`.
 L'installateur télécharge la police [B612 Mono](https://github.com/polarsys/b612) (police des cockpits Airbus) si elle manque, et signale les commandes facultatives absentes (`curl`, `playerctl`, `nmcli`).
 
 ### Plusieurs écrans : une seule fenêtre
